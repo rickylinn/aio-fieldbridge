@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360" role="img" aria-labelledby="title desc">
+  <title id="title">AIO Field Bridge architecture</title>
+  <desc id="desc">The bridge reads data from a PLC over Modbus TCP and exposes GET and POST API endpoints for reading and writing point values.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="360" fill="#fff"/>
+  <text x="48" y="52" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#222">AIO Field Bridge data flow</text>
+
+  <g fill="#fff" stroke="#444" stroke-width="2">
+    <rect x="48" y="112" width="245" height="142" rx="4"/>
+    <rect x="428" y="96" width="245" height="174" rx="4"/>
+    <rect x="808" y="112" width="245" height="142" rx="4"/>
+  </g>
+
+  <g font-family="Arial,sans-serif" text-anchor="middle" fill="#222">
+    <text x="170" y="160" font-size="21" font-weight="700">PLC</text>
+    <text x="170" y="190" font-size="15">Modbus TCP server</text>
+    <text x="170" y="218" font-size="14" fill="#555">Coils and registers</text>
+
+    <text x="550" y="145" font-size="21" font-weight="700">AIO Field Bridge</text>
+    <text x="550" y="181" font-size="15">Polls the register map</text>
+    <text x="550" y="207" font-size="15">Stores live point values</text>
+    <text x="550" y="239" font-size="14" fill="#555">FastAPI</text>
+
+    <text x="930" y="160" font-size="21" font-weight="700">API client</text>
+    <text x="930" y="190" font-size="15">AIO app or dashboard</text>
+    <text x="930" y="218" font-size="14" fill="#555">HTTP / JSON</text>
+  </g>
+
+  <g fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M293 157H419"/>
+    <path d="M428 211H302"/>
+    <path d="M673 157H799"/>
+    <path d="M808 211H682"/>
+  </g>
+
+  <g font-family="Arial,sans-serif" font-size="13" text-anchor="middle" fill="#333">
+    <text x="356" y="143">Modbus reads</text>
+    <text x="365" y="234">Modbus writes</text>
+    <text x="736" y="143">GET /api/data</text>
+    <text x="742" y="234">POST /api/write</text>
+  </g>
+</svg>

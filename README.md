@@ -2,6 +2,12 @@
 
 A compact Modbus TCP client with a Rich terminal monitor and a local FastAPI control page. The terminal and browser share one async client and one state object. Live cards can write configured coils and holding registers; register inputs accept scaled values and encode them using the point's data type and byte/word order.
 
+## Architecture
+
+The bridge polls the PLC over Modbus TCP and exposes point values to other applications through its HTTP API. API writes are sent back to configured coils or holding registers.
+
+![AIO Field Bridge architecture: PLC polling and API read/write flow](docs/images/architecture.svg)
+
 ## Screenshots
 
 ### Web interface
